@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Blog - TravelPro</title>
+   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #fdfdfd; }
+    header { background-color: #222; padding: 20px; color: #fff; text-align: center; }
+
+    .hero-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      background-color: #fff;
+    }
+    .hero-image-wrapper {
+      width: 100%; max-width: 500px;
+      aspect-ratio: 1/1;
+      border-top-left-radius: 100% 100%;
+      border-bottom-left-radius: 100% 100%;
+      overflow: hidden;
+    }
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-content {
+      flex: 1;
+      max-width: 500px;
+      padding: 30px;
+    }
+    .hero-content h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 28px;
+      color: #333;
+    }
+    .hero-content p {
+      color: #555;
+      line-height: 1.6;
+    }
+    .hero-content a {
+      color: #007BFF;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .content { padding: 40px 20px; max-width: 900px; margin: auto; }
+    h1 { font-size: 36px; color: #333; }
+    .blog-post { margin-bottom: 40px; }
+    .blog-post h2 { color: #444; }
+    .blog-post p { color: #666; line-height: 1.6; }
+
+    footer { background-color: #222; color: #fff; padding: 40px 0; margin-top: 40px; }
+    .footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1000px; margin: auto; padding: 0 20px; }
+    .footer-section { flex: 1 1 200px; margin-bottom: 20px; }
+    .footer-section h4 { margin-bottom: 10px; }
+    .footer-section ul { list-style: none; padding: 0; }
+    .footer-section ul li a { color: #ccc; text-decoration: none; display: block; margin: 5px 0; }
+    .footer-bottom { text-align: center; font-size: 14px; color: #aaa; margin-top: 30px; }
+
+    @media (max-width: 768px) {
+      .hero-section { flex-direction: column; }
+      .hero-content { padding: 20px 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  
+<!-- Top Header -->
+<div style="background-color: #f4f4f4; padding: 8px 40px; font-size: 15px; color: #333; font-family: 'Playfair Display', serif; font-style: italic; width: 100%; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+  <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+
+    <!-- Left Side -->
+    <div style="text-align: left;">
+      <i class="fas fa-map-marker-alt" style="margin-right: 5px; color: #d4a762;"></i> Explore the world with DevKern
+    </div>
+
+    <!-- Right Side -->
+    <div style="text-align: right;">
+      <span style="margin-right: 25px;">
+        <i class="fas fa-envelope" style="color: #d4a762;"></i> devkern.systemes@gmail.com
+      </span>
+      <span>
+        <i class="fas fa-phone-alt" style="color: #d4a762;"></i> +91 98765 43210
+      </span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Navigation Bar -->
+<nav style="background: linear-gradient(135deg, #470911 0%, #1a0a1c 100%); padding: 12px 40px; font-family: 'Poppins', sans-serif; box-shadow: 0 2px 15px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 999; width: 100%; margin-bottom: 0;">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+
+    <!-- Logo -->
+    <a href="index.html" style="color: #fff; font-size: 28px; font-weight: 700; font-family: 'Playfair Display', serif; text-decoration: none; letter-spacing: 1px;">
+      <i class="fas fa-plane" style="color: #d4a762; margin-right: 8px;"></i>DevKern
+    </a>
+
+    <!-- Hamburger Icon -->
+    <div id="hamburger" style="display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; z-index: 1000;">
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+    </div>
+
+    <!-- Nav Links -->
+    <div id="nav-links" style="display: flex; gap: 25px; align-items: center; flex-wrap: wrap; font-family: 'Poppins', sans-serif;">
+      <span id="close-btn" style="display: none; font-size: 26px; color: white; position: absolute; top: 15px; right: 25px; cursor: pointer; z-index: 1001; padding: 8px;">&times;</span>
+
+      <a href="index.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Home
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="about.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          About
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="destinations.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Destinations
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="blog.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Blog
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="offers.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Special Offers
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="contact.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Contact
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="signin.html" style="background-color: #d4a762; color: #333; padding: 10px 20px; border-radius: 30px; font-weight: 600; text-decoration: none; font-size: 15px; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        Sign In <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Header Section with Background Video -->
+<header style="position: relative; height: 90vh; overflow: hidden;">
+
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+    <source src="video/t.mp4.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Dark Overlay -->
+  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+               background: rgba(0, 0, 0, 0.5); z-index: 1;"></div>
+
+  <!-- Header Content -->
+  <div style="position: relative; z-index: 2; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+    <h1 style="color: white; font-size: 60px; font-family: 'Merriweather', serif; text-align: center; margin: 0;">
+      TravelPro Blog
+    </h1>
+    <p style="color: #ddd; font-size: 20px; margin-top: 20px; text-align: center;">
+      Discover the world with stories, tips, and inspiration
+    </p>
+  </div>
+</header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="display: flex; align-items: center; justify-content: center; gap: 50px; padding: 50px 80px; background-color: #fff; flex-wrap: wrap;">
+  
+  <!-- Left Image -->
+  <div class="hero-image-wrapper" style="flex: 1; max-width: 40%; display: flex; justify-content: flex-start;">
+    <img src="images/b.png" alt="Travel Couple" style="width: 100%; border-radius: 10px; object-fit: cover;">
+  </div>
+
+  <!-- Right Content -->
+<div class="hero-content" style="flex: 1; max-width: 55%; font-family: 'Poppins', sans-serif; text-align: justify;">
+  <h2 style="font-size: 36px; color: #470911; margin-bottom: 20px; font-weight: 700;">Hi,</h2>
+  
+  <p style="margin-bottom: 18px; line-height: 1.8; font-size: 20px; color: #333;">
+    We create inspiring <a href="#" style="color: #007BFF; text-decoration: none; font-weight: 600;">travel blogs</a> about the world's most beautiful places to make planning your holiday a piece of cake!
+  </p>
+  
+  <p style="margin-bottom: 18px; line-height: 1.8; font-size: 20px; color: #333;">
+    Choose a <a href="#" style="color: #007BFF; text-decoration: none; font-weight: 600;">destination here</a> to start your journey.
+  </p>
+  
+  <p style="margin-bottom: 18px; line-height: 1.8; font-size: 20px; color: #333;">
+    From tropical beaches to snow-covered peaks, we cover a wide range of destinations with detailed itineraries, travel tips, local guides, and photo inspiration to help you explore confidently.
+  </p>
+  
+  <p style="margin-bottom: 18px; line-height: 1.8; font-size: 20px; color: #333;">
+    Whether you're a solo adventurer, couple, or family, our travel blog is packed with hand-picked experiences, hidden gems, and budget-friendly hacks to make your trip unforgettable.
+  </p>
+  
+  <p style="line-height: 1.8; font-size: 20px; color: #333;">
+    Start planning your dream escape today with our expertly curated guides, and join a community of passionate travelers discovering the world one destination at a time.
+  </p>
+</div>
+
+
+</section>
+
+<!-- Blog Section -->
+<section class="Blog" style="background-color: #dcfff7; margin-bottom: 0; padding: 40px 0;"> 
+  <div class="content" style="
+    display: flex; 
+    justify-content: center; 
+    align-items: stretch; 
+    max-width: 1200px; 
+    margin: auto;
+  ">
+    
+    <!-- Blog Post 1 -->
+    <div class="blog-post" style="
+      width: 30%; 
+      text-align: center; 
+      padding: 20px; 
+      border: 2px solid #333; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+      background-color: #fff;
+      margin-right: 100px;
+    ">
+      <img src="images/b11.png" alt="Destination Icon" style="width: 100px; height: 100px; margin-bottom: 15px;">
+      <h2 style="font-size: 22px; margin: 10px 0; color: orange;">Top 5 Destinations for 2025</h2>
+      <p style="font-size: 16px;">Discover the hottest travel spots for 2025 that everyone is talking about. From tropical beaches to cultural cities, explore where your next adventure should be.</p>
+    </div>
+
+    <!-- Blog Post 2 -->
+    <div class="blog-post" style="
+      width: 30%; 
+      text-align: center; 
+      padding: 20px; 
+      border: 2px solid #333; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+      background-color: #fff;
+      margin-right: 100px;
+    ">
+      <img src="images/b2.png" alt="Plane Icon" style="width: 100px; height: 100px; margin-bottom: 15px;">
+      <h2 style="font-size: 22px; margin: 10px 0; color: green;">Travel Tips for First-Time Flyers</h2>
+      <p style="font-size: 16px;">Feeling nervous about flying? Here are some simple and effective tips to make your flight smooth and stress-free.</p>
+    </div>
+
+    <!-- Blog Post 3 -->
+    <div class="blog-post" style="
+      width: 30%; 
+      text-align: center; 
+      padding: 20px; 
+      border: 2px solid #333; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+      background-color: #fff;
+    ">
+      <img src="images/b3.png" alt="Budget Travel Icon" style="width: 100px; height: 100px; margin-bottom: 15px;">
+      <h2 style="font-size: 22px; margin: 10px 0; color: #007BFF;">Best Budget Travel Hacks</h2>
+      <p style="font-size: 16px;">Travel smart with these proven hacks to save money on flights, hotels, and sightseeing while making the most out of your trip.</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Footer -->
+<footer style="background-color: #111; color: #fff; padding: 60px 20px 20px;">
+  <div style="max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 20px; color: #d4a762;">
+        <i class="fas fa-plane" style="margin-right: 8px;"></i>DevKern
+      </h3>
+      <p style="color: #aaa; line-height: 1.6; margin-bottom: 20px;">Making travel dreams come true since 2010. We specialize in creating unforgettable experiences tailored to your preferences.</p>
+      <div style="display: flex; gap: 15px;">
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Quick Links
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 10px;"><a href="index.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Home</a></li>
+        <li style="margin-bottom: 10px;"><a href="about.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> About Us</a></li>
+        <li style="margin-bottom: 10px;"><a href="destinations.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Destinations</a></li>
+        <li style="margin-bottom: 10px;"><a href="blog.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Travel Blog</a></li>
+        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Contact Info
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0; color: #aaa;">
+        <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+          <i class="fas fa-map-marker-alt" style="margin-right: 10px; color: #d4a762; margin-top: 4px;"></i>
+          <span>123 Travel Street, Mumbai, Maharashtra 400001, India</span>
+        </li>
+        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+          <i class="fas fa-phone-alt" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>+91 98765 43210</span>
+        </li>
+        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+          <i class="fas fa-envelope" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>devkern.systemes@gmail.com</span>
+        </li>
+        <li style="display: flex; align-items: center;">
+          <i class="fas fa-clock" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>Mon-Sat: 9:00 AM - 7:00 PM</span>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Newsletter
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6;">Subscribe to our newsletter for the latest travel deals and tips.</p>
+      <form style="display: flex;">
+        <input type="email" placeholder="Your Email" style="flex: 1; padding: 12px 15px; border: none; border-radius: 4px 0 0 4px; font-size: 14px;" />
+        <button type="submit" style="background-color: #d4a762; color: #333; border: none; padding: 0 15px; border-radius: 0 4px 4px 0; cursor: pointer; font-weight: 600; transition: all 0.3s ease;">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #aaa; font-size: 14px;">
+    <p>&copy; 2026 DevKern. All Rights Reserved. | Designed by ~Ms. Prerna Patil</p>
+  </div>
+</footer>
+
+   <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

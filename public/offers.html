@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Offers - TravelPro</title>
+   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f2f6ff;
+    }
+
+    header {
+      background: linear-gradient(135deg, #e0f0ff, #f3f9ff);
+      padding: 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .navbar h2 {
+      font-size: 28px;
+      color: #1a1a1a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #007bff;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #1d3557;
+    }
+
+    .hero-text p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons a {
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      margin-right: 15px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background-color: #ff4d6d;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      border: 2px solid #ccc;
+      color: #333;
+    }
+
+    .hero-img {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .hero-img img {
+      width: 100%;
+    }
+
+    /* Optional: Decorative bubbles */
+    header::before, header::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 123, 255, 0.1);
+      z-index: 0;
+    }
+
+    header::before {
+      width: 300px;
+      height: 300px;
+      top: -50px;
+      left: -50px;
+    }
+
+    header::after {
+      width: 200px;
+      height: 200px;
+      bottom: -80px;
+      right: -80px;
+    }
+
+    .hero > * {
+      z-index: 1;
+    }
+
+  .offer-card {
+    width: 300px;
+    background-color: #fefefe;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .offer-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .offer-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .offer-card h3 {
+    margin: 15px 10px 10px;
+    font-size: 20px;
+    color: #d94c4c;
+  }
+
+  .offer-card p {
+    padding: 0 15px 20px;
+    font-size: 15px;
+    color: #444;
+  }
+.flip-container {
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 200px;
+  perspective: 1000px;
+  margin-bottom: 20px; /* Extra spacing below each card */
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+}
+
+.flip-card-front {
+  background-color: #fff;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flip-card-front .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  width: 100%;
+  height: 100%;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.flip-card-back {
+  background-color: #fff;
+  color: #333;
+  padding: 20px;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flip-card-back h3 {
+  margin-bottom: 10px;
+  color: #d94c4c;
+}
+
+.flip-card-back p {
+  font-size: 15px;
+  text-align: center;
+}
+
+    footer { background-color: #222; color: #fff; padding: 40px 0; margin-top: 40px; }
+    .footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1000px; margin: auto; padding: 0 20px; }
+    .footer-section { flex: 1 1 200px; margin-bottom: 20px; }
+    .footer-section h4 { margin-bottom: 10px; }
+    .footer-section ul { list-style: none; padding: 0; }
+    .footer-section ul li a { color: #ccc; text-decoration: none; display: block; margin: 5px 0; }
+    .footer-bottom { text-align: center; font-size: 14px; color: #aaa; margin-top: 30px; }
+
+    
+  </style>
+</head>
+<body>
+
+  
+<!-- Top Header -->
+<div style="background-color: #f4f4f4; padding: 8px 40px; font-size: 15px; color: #333; font-family: 'Playfair Display', serif; font-style: italic; width: 100%; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+  <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+
+    <!-- Left Side -->
+    <div style="text-align: left;">
+      <i class="fas fa-map-marker-alt" style="margin-right: 5px; color: #d4a762;"></i> Explore the world with DevKern
+    </div>
+
+    <!-- Right Side -->
+    <div style="text-align: right;">
+      <span style="margin-right: 25px;">
+        <i class="fas fa-envelope" style="color: #d4a762;"></i> devkern.systemes@gmail.com
+      </span>
+      <span>
+        <i class="fas fa-phone-alt" style="color: #d4a762;"></i> +91 98765 43210
+      </span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Navigation Bar -->
+<nav style="background: linear-gradient(135deg, #470911 0%, #1a0a1c 100%); padding: 12px 40px; font-family: 'Poppins', sans-serif; box-shadow: 0 2px 15px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 999; width: 100%; margin-bottom: 0;">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+
+    <!-- Logo -->
+    <a href="index.html" style="color: #fff; font-size: 28px; font-weight: 700; font-family: 'Playfair Display', serif; text-decoration: none; letter-spacing: 1px;">
+      <i class="fas fa-plane" style="color: #d4a762; margin-right: 8px;"></i>DevKern
+    </a>
+
+    <!-- Hamburger Icon -->
+    <div id="hamburger" style="display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; z-index: 1000;">
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+    </div>
+
+    <!-- Nav Links -->
+    <div id="nav-links" style="display: flex; gap: 25px; align-items: center; flex-wrap: wrap; font-family: 'Poppins', sans-serif;">
+      <span id="close-btn" style="display: none; font-size: 26px; color: white; position: absolute; top: 15px; right: 25px; cursor: pointer; z-index: 1001; padding: 8px;">&times;</span>
+
+      <a href="index.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Home
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="about.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          About
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="destinations.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Destinations
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="blog.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Blog
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="offers.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Special Offers
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="contact.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Contact
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="signin.html" style="background-color: #d4a762; color: #333; padding: 10px 20px; border-radius: 30px; font-weight: 600; text-decoration: none; font-size: 15px; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        Sign In <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- header -->
+<header style="background: linear-gradient(to right, #f8fbff, #e2efff); padding: 40px 20px; margin-bottom: 10px;">
+  <div class="hero" style="
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1300px;
+      margin: auto;
+    ">
+    
+   <!-- Text Section -->
+<div class="hero-text" style="flex: 1 1 55%; padding: 20px;">
+  <h1 style="font-size: 48px; font-weight: 700; color: #2c3e50; font-family: 'Poppins', sans-serif; margin-bottom: 20px;">
+    Special Offers
+  </h1>
+  <p style="font-size: 18px; color: #4b4b4b; line-height: 1.8; margin-bottom: 30px; text-align: justify;">
+    At <strong>TravelPro</strong>, we believe unforgettable journeys shouldn’t come with a heavy price tag.
+    That’s why we bring you exclusive seasonal offers, handpicked packages, and group discounts to help you travel more while spending less.
+    <br><br>
+    From romantic getaways to thrilling adventures, our offers are tailored to suit every kind of traveler. 
+    Enjoy early-bird savings, special festival discounts, and added perks like complimentary city tours, airport transfers, and flexible cancellation options. 
+    <br><br>
+    With TravelPro, your dream vacation is closer than you think – all you need to do is pick your destination and pack your bags!
+  </p>
+
+  <div class="hero-buttons" style="display: flex; gap: 20px;">
+    <a href="destinations.html" class="btn-primary" style="
+        padding: 14px 28px;
+        background-color: #3498db;
+        color: #fff;
+        font-weight: bold;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background 0.3s;
+      "
+      onmouseover="this.style.backgroundColor='#2c81ba'"
+      onmouseout="this.style.backgroundColor='#3498db'">
+      View Destinations
+    </a>
+  </div>
+</div>
+
+
+    <!-- Video Section with Extra-Wide Semi-Circle -->
+<div class="hero-img" style="flex: 1 1 40%; padding: 10px; text-align: center;">
+  <div style="
+    width: 150%;              /* Increased more horizontally */
+    max-width: 900px;         /* Allow wider fit */
+    height: 600px;            /* Taller for proportion */
+    border-radius: 50% 0 0 50%;
+    overflow: hidden;
+    margin-left: -100px;      /* Push left to make it appear larger */
+    margin-right: -50px;      /* Expand to the right */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  ">
+    <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+      <source src="video/s.mp4.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+
+  </div>
+</header>
+
+<!-- Main Heading -->
+<h2 style="
+  text-align: center; 
+  font-size: 40px; 
+  font-family: 'Poppins', sans-serif; 
+  color: #2c3e50; 
+  margin-bottom: 40px;
+  margin-top: 50px;
+">
+  Explore Our Special Offers
+</h2>
+
+<!-- Flip Card Section -->
+<div class="flip-container" style="
+  display: flex; 
+  justify-content: center; 
+  flex-wrap: nowrap; 
+  gap: 40px; /* Increased spacing */
+  flex-direction: row;
+">
+
+  <!-- Flip Card 1 -->
+  <div class="flip-card" style="margin-right: 20px;">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="images/o.png" alt="Goa Tour">
+        <div class="overlay">Summer Escape - Goa</div>
+      </div>
+      <div class="flip-card-back">
+        <h3>Summer Escape - Goa</h3>
+        <p>Get 25% off on all Goa tour packages booked before July 15th. Includes hotel, breakfast, and guided tours.</p>
+        <a href="destinations.html" class="flip-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flip Card 2 -->
+  <div class="flip-card" style="margin-right: 20px;">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="images/o2.png" alt="Himalayan Adventure">
+        <div class="overlay">Himalayan Adventure</div>
+      </div>
+      <div class="flip-card-back">
+        <h3>Himalayan Adventure</h3>
+        <p>Flat 30% discount on trekking packages in Himachal and Uttarakhand. Book for 4 or more people to unlock group bonuses!</p>
+        <a href="destinations.html" class="flip-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flip Card 3 -->
+  <div class="flip-card" style="margin-right: 20px;">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="images/o3.png" alt="Paris and Rome">
+        <div class="overlay">Paris & Rome Combo</div>
+      </div>
+      <div class="flip-card-back">
+        <h3>Paris & Rome Combo</h3>
+        <p>Save 20% when you book this 7-day European getaway. Includes flights, accommodation, and local tours.</p>
+        <a href="destinations.html" class="flip-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flip Card 4 (Manali) -->
+  <div class="flip-card">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="images/i5.png" alt="Manali Tour">
+        <div class="overlay">Manali Winter Special</div>
+      </div>
+      <div class="flip-card-back">
+        <h3>Manali Winter Special</h3>
+        <p>Enjoy the snow-clad beauty of Manali with 35% off this season. Includes cozy stays, skiing, and sightseeing tours.</p>
+        <a href="destinations.html" class="flip-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer style="background-color: #111; color: #fff; padding: 60px 20px 20px;">
+  <div style="max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 20px; color: #d4a762;">
+        <i class="fas fa-plane" style="margin-right: 8px;"></i>DevKern
+      </h3>
+      <p style="color: #aaa; line-height: 1.6; margin-bottom: 20px;">Making travel dreams come true since 2010. We specialize in creating unforgettable experiences tailored to your preferences.</p>
+      <div style="display: flex; gap: 15px;">
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Quick Links
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 10px;"><a href="index.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Home</a></li>
+        <li style="margin-bottom: 10px;"><a href="about.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> About Us</a></li>
+        <li style="margin-bottom: 10px;"><a href="destinations.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Destinations</a></li>
+        <li style="margin-bottom: 10px;"><a href="blog.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Travel Blog</a></li>
+        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Contact Info
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0; color: #aaa;">
+        <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+          <i class="fas fa-map-marker-alt" style="margin-right: 10px; color: #d4a762; margin-top: 4px;"></i>
+          <span>123 Travel Street, Mumbai, Maharashtra 400001, India</span>
+        </li>
+        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+          <i class="fas fa-phone-alt" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>+91 98765 43210</span>
+        </li>
+        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+          <i class="fas fa-envelope" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>devkern.systemes@gmail.com</span>
+        </li>
+        <li style="display: flex; align-items: center;">
+          <i class="fas fa-clock" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>Mon-Sat: 9:00 AM - 7:00 PM</span>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Newsletter
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6;">Subscribe to our newsletter for the latest travel deals and tips.</p>
+      <form style="display: flex;">
+        <input type="email" placeholder="Your Email" style="flex: 1; padding: 12px 15px; border: none; border-radius: 4px 0 0 4px; font-size: 14px;" />
+        <button type="submit" style="background-color: #d4a762; color: #333; border: none; padding: 0 15px; border-radius: 0 4px 4px 0; cursor: pointer; font-weight: 600; transition: all 0.3s ease;">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #aaa; font-size: 14px;">
+    <p>&copy; 2026 DevKern. All Rights Reserved. | Designed by ~Ms. Prerna Patil</p>
+  </div>
+</footer>
+
+   <!-- Scripts -->
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

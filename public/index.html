@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Travel Pro - Explore the World</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .card-section {
+      background-color: #f8f9fa;
+      padding: 60px 0;
+    }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    .card-body h3 {
+      margin: 0 0 10px;
+    }
+    .card-body p {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+
+<!-- Top Header -->
+<div style="background-color: #f4f4f4; padding: 8px 40px; font-size: 15px; color: #333; font-family: 'Playfair Display', serif; font-style: italic; width: 100%; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+  <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+
+    <!-- Left Side -->
+    <div style="text-align: left;">
+      <i class="fas fa-map-marker-alt" style="margin-right: 5px; color: #d4a762;"></i> Explore the world with DevKern
+    </div>
+
+    <!-- Right Side -->
+    <div style="text-align: right;">
+      <span style="margin-right: 25px;">
+        <i class="fas fa-envelope" style="color: #d4a762;"></i> devkern.systemes@gmail.com
+      </span>
+      <span>
+        <i class="fas fa-phone-alt" style="color: #d4a762;"></i> +91 98765 43210
+      </span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Navigation Bar -->
+<nav style="background: linear-gradient(135deg, #470911 0%, #1a0a1c 100%); padding: 12px 40px; font-family: 'Poppins', sans-serif; box-shadow: 0 2px 15px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 999; width: 100%; margin-bottom: 0;">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+
+    <!-- Logo -->
+    <a href="index.html" style="color: #fff; font-size: 28px; font-weight: 700; font-family: 'Playfair Display', serif; text-decoration: none; letter-spacing: 1px;">
+      <i class="fas fa-plane" style="color: #d4a762; margin-right: 8px;"></i>DevKern
+    </a>
+
+    <!-- Hamburger Icon -->
+    <div id="hamburger" style="display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; z-index: 1000;">
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+      <span style="width: 25px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s ease;"></span>
+    </div>
+
+    <!-- Nav Links -->
+    <div id="nav-links" style="display: flex; gap: 25px; align-items: center; flex-wrap: wrap; font-family: 'Poppins', sans-serif;">
+      <span id="close-btn" style="display: none; font-size: 26px; color: white; position: absolute; top: 15px; right: 25px; cursor: pointer; z-index: 1001; padding: 8px;">&times;</span>
+
+      <a href="index.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Home
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="about.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          About
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="destinations.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Destinations
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="blog.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Blog
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="offers.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Special Offers
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="contact.html" class="nav-link" style="color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: all 0.3s ease; padding: 8px 0; position: relative;">
+        <span style="position: relative;">
+          Contact
+          <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a762; transition: width 0.3s ease;"></span>
+        </span>
+      </a>
+      <a href="signin.html" style="background-color: #d4a762; color: #333; padding: 10px 20px; border-radius: 30px; font-weight: 600; text-decoration: none; font-size: 15px; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        Sign In <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" style="margin: 0; padding: 0; position: relative; top: -1px; height: 800px; overflow: hidden;">
+  <div class="hero-slider" style="height: 100%;">
+    
+    <!-- Slide 1 -->
+    <div class="slide active" style="background-image: url('images/h1.png'); background-size: cover; background-position: center; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;">
+      <div class="overlay" style="background: rgba(0, 0, 0, 0.3); position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+      <div class="container" style="font-family: 'Merriweather', serif; font-weight: 700; color: white; position: relative; z-index: 1; text-align: center;">
+  <h1 style="font-size: 70px; margin-bottom: 25px;">Discover Amazing Places</h1>
+  <p style="font-size: 22px; margin-bottom: 35px;">Explore the world's most breathtaking destinations with our expert guides</p>
+  <a href="destinations.html" style="display: inline-block; width: 80px; height: 80px; background-color: #25b3a7; color: #fffbfb; text-align: center; line-height: 80px; text-decoration: none; font-size: 15px; border-radius: 6px; margin: 0 auto;">Explore</a>
+</div>
+
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" style="background-image: url('images/h2.png'); background-size: cover; background-position: center; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;">
+      <div class="overlay" style="background: rgba(0, 0, 0, 0.3); position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+      <div class="container" style="font-family: 'Merriweather', serif; font-weight: 700; color: white; position: relative; z-index: 1; text-align: center;">
+  <h1 style="font-size: 70px; margin-bottom: 25px;">Summer Special Offers</h1>
+  <p style="font-size: 22px; margin-bottom: 35px;">Get up to 50% off on selected destinations</p>
+  <a href="offers.html" style="display: inline-block; width: 80px; height: 80px; background-color: #25b3a7; color: #fffbfb; text-align: center; line-height: 80px; text-decoration: none; font-size: 15px; border-radius: 6px; margin: 0 auto;">View</a>
+</div>
+
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" style="background-image: url('images/h3.jpg'); background-size: cover; background-position: center; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;">
+      <div class="overlay" style="background: rgba(0, 0, 0, 0.3); position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+      <div class="container" style="font-family: 'Merriweather', serif; font-weight: 700; color: white; position: relative; z-index: 1; text-align: center;">
+  <h1 style="font-size: 70px; margin-bottom: 25px;">Adventure Awaits</h1>
+  <p style="font-size: 22px; margin-bottom: 35px;">Thrilling experiences from mountains to beaches</p>
+  <a href="about.html" style="display: inline-block; width: 80px; height: 80px; background-color: #25b3a7; color: #fffbfb; text-align: center; line-height: 80px; text-decoration: none; font-size: 15px; border-radius: 6px; margin: 0 auto;">Learn</a>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Slider Controls -->
+  <div class="slider-controls" style="position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; color: white; font-size: 28px; z-index: 2;">
+    <span class="prev"><i class="fas fa-chevron-left"></i></span>
+    <span class="next"><i class="fas fa-chevron-right"></i></span>
+  </div>
+
+  <!-- SVG at bottom -->
+  <svg viewBox="-160 0 1920 120" preserveAspectRatio="none"
+    style="display: block; position: absolute; bottom: 0; left: 0; width: 100%; height: 150px; z-index: 1;">
+    <path d="M-160,0 
+      C-100,30 -80,-30 -60,10 
+      C0,40 90,-40 180,20 
+      C270,80 360,0 450,40 
+      C540,80 630,20 720,50 
+      C810,80 900,40 990,70 
+      C1080,100 1170,60 1260,90 
+      C1350,110 1440,70 1530,90 
+      C1620,110 1700,70 1760,90 
+      C1840,100 1880,60 1920,80 
+      L1920,120 L-160,120 Z" fill="#fff" />
+  </svg>
+</section>
+
+
+
+ <!-- Featured Destinations -->
+<section class="featured featured-animated" style="margin-top: 2%; padding: 50px 20px;"> 
+  <div class="container" style="max-width: 1400px; margin: auto;">
+    <h2 class="section-title" style="color: black; font-family: 'Merriweather', serif; font-weight: 700; font-size: 42px; text-align: center; margin-bottom: 50px;">
+      Featured Destinations
+    </h2>
+    <div class="destination-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+      
+      <!-- Destination Cards -->
+      <div class="destination-card" style="border: 1px solid #ddd; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        <img src="images/i1.png" alt="Goa" style="width: 100%; height: 280px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin-top: 0; color: rgb(81, 198, 252); font-size: 24px;">Goa</h3>
+          <p style="font-size: 18px;">Sun. Sand. Party.</p>
+          <a href="book.html" class="btn" style="display: inline-block; margin-top: 15px; background-color: #007BFF; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="destination-card" style="border: 1px solid #ddd; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        <img src="images/i2.png" alt="Paris" style="width: 100%; height: 280px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin-top: 0; color: rgb(235, 117, 136); font-size: 24px;">Paris</h3>
+          <p style="font-size: 18px;">Love under the Eiffel.</p>
+          <a href="book.html" class="btn" style="display: inline-block; margin-top: 15px; background-color: #007BFF; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="destination-card" style="border: 1px solid #ddd; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        <img src="images/i3.png" alt="Dubai" style="width: 100%; height: 280px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin-top: 0; color: orange; font-size: 24px;">Dubai</h3>
+          <p style="font-size: 18px;">Modern luxe meets the desert.</p>
+          <a href="book.html" class="btn" style="display: inline-block; margin-top: 15px; background-color: #007BFF; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="destination-card" style="border: 1px solid #ddd; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        <img src="images/i4.png" alt="Kashmir" style="width: 100%; height: 280px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin-top: 0; color: green; font-size: 24px;">Kashmir</h3>
+          <p style="font-size: 18px;">White peaks, pure peace.</p>
+          <a href="book.html" class="btn" style="display: inline-block; margin-top: 15px; background-color: #007BFF; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+ <!-- Popular Packages Section -->
+<section class="card-section animated-gradient"
+  style="margin-top: 40px; position: relative; background-image: url('images/pp.png'); 
+  background-size: cover; background-position: center; padding: 120px 20px 160px 20px;">
+
+  <div class="container">
+    <h2 class="section-title" style="color: white; font-family: 'Merriweather', serif; font-weight: 700; font-size: 45px; margin-bottom: 50px;">
+      Popular Packages
+    </h2>
+    <div class="card-container" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+
+      <div class="card" style="width: 320px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); overflow: hidden;">
+        <img src="images/t1.png" alt="Manali Family Tour" style="width: 100%; height: 230px; object-fit: cover;">
+        <div class="card-body" style="padding: 20px; text-align: center;">
+          <h3 style="color: rgb(190, 29, 56); font-size: 24px;">Manali Family Tour</h3>
+          <p style="font-size: 18px;">5 Nights | ₹12,499/person | Snow peaks & adventure</p>
+          <a href="book.html" style="display: inline-block; margin-top: 12px; background-color: #007BFF; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="card" style="width: 320px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); overflow: hidden;">
+        <img src="images/t2.png" alt="Kerala Group Retreat" style="width: 100%; height: 230px; object-fit: cover;">
+        <div class="card-body" style="padding: 20px; text-align: center;">
+          <h3 style="color: green; font-size: 24px;">Kerala Group Retreat</h3>
+          <p style="font-size: 18px;">6 Nights | ₹15,999/person | Backwaters & beaches</p>
+          <a href="book.html" style="display: inline-block; margin-top: 12px; background-color: #007BFF; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+      <div class="card" style="width: 320px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); overflow: hidden;">
+        <img src="images/t3.png" alt="Dubai Explorer" style="width: 100%; height: 230px; object-fit: cover;">
+        <div class="card-body" style="padding: 20px; text-align: center;">
+          <h3 style="color: gold; font-size: 24px;">Dubai Explorer</h3>
+          <p style="font-size: 18px;">4 Nights | ₹45,000/person | Luxury desert adventure</p>
+          <a href="book.html" style="display: inline-block; margin-top: 12px; background-color: #007BFF; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 16px;">Book Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave Bottom -->
+  <svg viewBox="-160 0 1760 150" preserveAspectRatio="none"
+    style="display: block; position: absolute; bottom: -20px; left: 0; width: 100%; height: 130px; z-index: 1;">
+    <path d="M-160,0 C-100,30 -80,-30 -60,10 
+             C0,40 90,-40 180,20 
+             C270,80 360,0 450,40 
+             C540,80 630,20 720,50 
+             C810,80 900,40 990,70 
+             C1080,100 1170,60 1260,90 
+             C1350,120 1440,80 1530,100 
+             C1620,120 1700,80 1760,100 
+             L1760,150 L-160,150 Z" fill="#fff" />
+  </svg>
+
+</section>
+
+<!-- Why Choose Us Section (No background image) -->
+<section class="why-us" style="background-color: white; padding: 60px 20px 60px 20px; margin-top: -5px;">
+  <div class="container">
+    <h2 class="section-title" style="color: black; font-family: 'Merriweather', serif; font-weight: 700;">Why Choose Us</h2>
+    <div class="features">
+      <div class="feature">
+        <i class="fas fa-globe"></i>
+        <h3>100+ Destinations</h3>
+        <p>Explore our wide range of domestic and international tours</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-hand-holding-usd"></i>
+        <h3>Best Price Guarantee</h3>
+        <p>We offer the best prices for your dream vacation</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>Our travel experts are always ready to assist you</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer style="background-color: #111; color: #fff; padding: 60px 20px 20px;">
+  <div style="max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 20px; color: #d4a762;">
+        <i class="fas fa-plane" style="margin-right: 8px;"></i>DevKern
+      </h3>
+      <p style="color: #aaa; line-height: 1.6; margin-bottom: 20px;">Making travel dreams come true since 2010. We specialize in creating unforgettable experiences tailored to your preferences.</p>
+      <div style="display: flex; gap: 15px;">
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color: #aaa; font-size: 20px; transition: all 0.3s ease;"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Quick Links
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 10px;"><a href="index.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Home</a></li>
+        <li style="margin-bottom: 10px;"><a href="about.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> About Us</a></li>
+        <li style="margin-bottom: 10px;"><a href="destinations.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Destinations</a></li>
+        <li style="margin-bottom: 10px;"><a href="blog.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Travel Blog</a></li>
+        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: #aaa; text-decoration: none; transition: all 0.3s ease;"><i class="fas fa-chevron-right" style="margin-right: 8px; font-size: 12px; color: #d4a762;"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Contact Info
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0; color: #aaa;">
+        <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+          <i class="fas fa-map-marker-alt" style="margin-right: 10px; color: #d4a762; margin-top: 4px;"></i>
+          <span>123 Travel Street, Mumbai, Maharashtra 400001, India</span>
+        </li>
+        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+          <i class="fas fa-phone-alt" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>+91 98765 43210</span>
+        </li>
+        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+          <i class="fas fa-envelope" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>devkern.systemes@gmail.com</span>
+        </li>
+        <li style="display: flex; align-items: center;">
+          <i class="fas fa-clock" style="margin-right: 10px; color: #d4a762;"></i>
+          <span>Mon-Sat: 9:00 AM - 7:00 PM</span>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+        <span style="position: relative;">
+          Newsletter
+          <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #d4a762;"></span>
+        </span>
+      </h4>
+      <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6;">Subscribe to our newsletter for the latest travel deals and tips.</p>
+      <form style="display: flex;">
+        <input type="email" placeholder="Your Email" style="flex: 1; padding: 12px 15px; border: none; border-radius: 4px 0 0 4px; font-size: 14px;" />
+        <button type="submit" style="background-color: #d4a762; color: #333; border: none; padding: 0 15px; border-radius: 0 4px 4px 0; cursor: pointer; font-weight: 600; transition: all 0.3s ease;">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #aaa; font-size: 14px;">
+    <p>&copy; 2026 DevKern. All Rights Reserved. | Designed by ~Ms. Prerna Patil</p>
+  </div>
+</footer>
+
+
+
+
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  
+
+  
+</body>
+</html>
